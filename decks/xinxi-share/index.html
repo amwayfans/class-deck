@@ -1025,6 +1025,9 @@
 @font-face{font-family:'Noto Sans CJK TC';font-weight:700;font-style:normal;font-display:swap;src:url('assets/fonts/sans-tc-700.woff2') format('woff2');}
 :root{--font-serif-zh:'Noto Serif CJK TC','Noto Serif SC','Source Han Serif TC',serif;--font-sans:'Noto Sans CJK TC','Noto Sans SC',Inter,sans-serif;}
 </style>
+<style>/* 投影用：隱藏模板的快捷提示列（簡體字且會出現在畫面上），快捷鍵不受影響 */
+#hint{display:none!important}
+</style>
 </head>
 <body>
 <script>
@@ -1079,7 +1082,10 @@
   </div>
   <div class="frame" style="display:grid; gap:4vh; align-content:center; min-height:80vh">
     <div class="kicker" data-anim>先說服自己</div>
-    <h1 class="h-hero" data-anim>先說服自己，再開口</h1>
+    <h1 class="h-hero" style="font-size:7.8vw; line-height:1.14">
+      <span data-anim style="display:block">先說服自己，</span>
+      <span data-anim style="display:block">再開口</span>
+    </h1>
     <h2 class="h-sub" data-anim>我不是被誰說服的，我是被自己說服的</h2>
     <p class="lead" style="max-width:58vw" data-anim>
       這幾年帶人，我看到最常卡住的地方不是不夠努力，是順序反了。
