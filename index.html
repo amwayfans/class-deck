@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>教室簡報・內部使用</title>
+<style>
+  :root { --ink:#1c1a17; --muted:#6b6257; --paper:#f8f7f4; --line:#e4dfd6; --accent:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:8vh 6vw; background:var(--paper); color:var(--ink);
+         font-family:"Noto Sans CJK TC","Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .rule { width:44px; height:3px; background:var(--accent); margin-bottom:18px; }
+  h1 { font-family:"Noto Serif CJK TC","Noto Serif TC",serif; font-size:clamp(26px,4vw,40px);
+       font-weight:700; margin:0 0 10px; letter-spacing:.01em; }
+  .sub { color:var(--muted); font-size:15px; margin-bottom:44px; }
+  h2 { font-size:13px; letter-spacing:.14em; color:var(--muted); font-weight:600;
+       text-transform:uppercase; margin:0 0 14px; }
+  ul { list-style:none; padding:0; margin:0 0 40px; }
+  li { border-top:1px solid var(--line); }
+  li:last-child { border-bottom:1px solid var(--line); }
+  a.card { display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+           padding:20px 4px; text-decoration:none; color:inherit; transition:background .15s; }
+  a.card:hover { background:#fff; }
+  .t { font-family:"Noto Serif CJK TC","Noto Serif TC",serif; font-size:19px; font-weight:700; }
+  .m { color:var(--muted); font-size:13px; white-space:nowrap; }
+  .note { border-left:3px solid var(--line); padding:2px 0 2px 16px; color:var(--muted); font-size:13px; }
+  footer { margin-top:56px; color:var(--muted); font-size:12px; }
+  @media (max-width:560px){ a.card{flex-direction:column; gap:6px;} .m{white-space:normal;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rule"></div>
+  <h1>教室簡報</h1>
+  <p class="sub">內部分享用。每一份都是單檔網頁簡報，點開就能用方向鍵翻頁、按 <b>P</b> 開演講者模式。</p>
+
+  <h2>可用簡報</h2>
+  <ul>
+    <li>
+      <a class="card" href="decks/xinxi-share/">
+        <span class="t">先說服自己，再開口</span>
+        <span class="m">5 頁・個人經驗分享・2026</span>
+      </a>
+    </li>
+  </ul>
+
+  <h2>給現場操作的人</h2>
+  <div class="note">
+    點開連結後按 <b>F11</b>（或 Ctrl/Cmd + Shift + F）全螢幕。<br>
+    <b>← →</b> 翻頁　<b>空格</b> 下一頁　<b>ESC</b> 總覽　<b>P</b> 演講者模式（會另開觀眾屏）<br>
+    投影機重新接上後按 <b>R</b> 可重新整理不跑位。
+  </div>
+
+  <footer>本頁不列入搜尋引擎索引・僅供取得連結者閱覽</footer>
+</div>
+</body>
+</html>
