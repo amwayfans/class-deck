@@ -2,7 +2,6 @@
 <html lang="zh-TW" data-family="magazine" data-medium="slide" data-theme="kraft-paper">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>先說服自己，再開口 · 個人經驗分享</title>
 <!-- GZ:FONTS:START · 字体由 guizang-design 字体清单生成；需要把字体内置进 HTML 时用 gz-fonts.mjs embed（卡片 skill 的 render.mjs 会自动内置） -->
@@ -1017,13 +1016,6 @@
     .pipeline{grid-template-columns:repeat(2,1fr)}
     .grid-2-7-5,.grid-2-6-6,.grid-2-8-4{grid-template-columns:1fr}
   }
-
-/* ── 自帶繁體字型（子集化，斷網可用）── */
-@font-face{font-family:'Noto Serif CJK TC';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fonts/serif-tc-400.woff2') format('woff2');}
-@font-face{font-family:'Noto Serif CJK TC';font-weight:700;font-style:normal;font-display:swap;src:url('assets/fonts/serif-tc-700.woff2') format('woff2');}
-@font-face{font-family:'Noto Sans CJK TC';font-weight:400;font-style:normal;font-display:swap;src:url('assets/fonts/sans-tc-400.woff2') format('woff2');}
-@font-face{font-family:'Noto Sans CJK TC';font-weight:700;font-style:normal;font-display:swap;src:url('assets/fonts/sans-tc-700.woff2') format('woff2');}
-:root{--font-serif-zh:'Noto Serif CJK TC','Noto Serif SC','Source Han Serif TC',serif;--font-sans:'Noto Sans CJK TC','Noto Sans SC',Inter,sans-serif;}
 </style>
 <style>/* 投影用：隱藏模板的快捷提示列（簡體字且會出現在畫面上），快捷鍵不受影響 */
 #hint{display:none!important}
@@ -1366,100 +1358,107 @@
 <script>
 const SPEAKER_NOTES = [
   {
-    id: 'cover', title: '先說服自己，再開口', section: '開場', minutes: 1.0,
+    id: 'cover', title: '先說服自己，再開口', section: '開場', minutes: 2.0,
     purpose: '定調：今天不講技巧，講你自己的狀態',
     talk: [
       '開場先講你自己的狀態，不要一上台就講道理',
       '可以這樣開：今天不講技巧，也不講怎麼約人，只講一件事——你相不相信你自己講的那句話',
+      '介紹自己是誰、做多久、今天為什麼想講這個（30 秒就好）',
       '講完停三秒，讓大家想一下再翻頁'
     ],
     transition: '先讓他們意識到「這句話我好像也有」，再進下一頁',
     delivery: '語氣放慢，這句是整場的定調'
   },
   {
-    id: 'three-sentences', title: '想放棄的人，很少是因為不努力', section: '三句話', minutes: 1.5,
+    id: 'three-sentences', title: '想放棄的人，很少是因為不努力', section: '三句話', minutes: 5.5,
     purpose: '把抱怨翻譯成心裡那句話，讓台下發現不只自己這樣',
     talk: [
       '這三句幾乎每週都會聽到，不要急著反駁「不是這樣」',
+      '一句一句講，每講一句先問：這句話你聽過嗎？（停三秒，看有沒有點頭）',
       '要順著講：對，我一開始也這樣想——然後把話翻成心裡那句',
+      '（待補充：你自己的故事）你曾經最想放棄的那一次，是什麼情況、後來怎麼過的',
       '這一頁的目的不是說服，是讓他們發現「原來不只我這樣」'
     ],
     transition: '既然不是市場問題，那是哪裡有問題？下一頁給答案',
     interaction: '問台下：這三句，你講過哪一句？'
   },
   {
-    id: 'eight-steps', title: '天龍八部：八個步驟', section: '骨架', minutes: 1.5,
+    id: 'eight-steps', title: '天龍八部：八個步驟', section: '骨架', minutes: 4.5,
     purpose: '先給地圖，讓後面每一頁都知道自己在第八步的第幾步',
     talk: [
       '不要逐條唸完，讓大家知道有這張地圖就好',
       '強調第一步就是今天整場在講的事：先相信（說服自己）',
       '第 2、3 步是動機與規劃，沒有這兩步，後面會變成亂衝',
       '第 6 步才是銷售與保薦——注意它在很後面，不是第一步',
-      '第 7、8 步講的是深度與領導人，決定這件事能做多久'
+      '（待補充：你自己的例子）你在第幾步卡最久、卡了多久'
     ],
     transition: '先講第一步，也就是「相信自己」到底是什麼',
     delivery: '前五秒看全圖，再用手指著 01'
   },
   {
-    id: 'spark-vs-belief', title: '興奮和相信是兩件事', section: '兩種相信', minutes: 1.0,
+    id: 'spark-vs-belief', title: '興奮和相信是兩件事', section: '兩種相信', minutes: 4.0,
     purpose: '把「被點燃」和「自己燒起來」分清楚，這句是整場最實用的一句',
     talk: [
       '念完停兩秒，不要急著解釋',
       '補一句：被鼓勵完那一週最猛，第三週就沒消息了',
-      '提醒：右邊那種相信不是天生的，是被拒絕、被問倒、回去查完之後長出來的'
+      '（待補充：你自己的例子）你被點燃過幾次、哪一次真的燒起來',
+      '提醒：右邊那種相信不是天生的，是被拒絕、被問倒、回去查完之後長出來的',
+      '這一頁可以問：你上一次這麼有衝勁，是多久前？'
     ],
     transition: '那要怎麼讓自己燒起來？下一頁是具體動作',
     delivery: '這兩句用念的，不要用講的'
   },
   {
-    id: 'five-checks', title: '我沒有變得更會講，我只是查完了', section: '五件查證', minutes: 2.5,
+    id: 'five-checks', title: '我沒有變得更會講，我只是查完了', section: '五件查證', minutes: 7.0,
     purpose: '把抽象的信心變成五個可以今晚就開始的動作',
     talk: [
       '五件按順序點亮：產品、制度、公司、人、自己',
+      '產品與制度各用一分鐘，講你自己當初最想不通的那一點',
+      '（待補充：你自己的例子）公司這一項你是怎麼查的（官網、財報、幾年的資料）',
       '特別講第 5 件：寫下來貼著，人在低潮時不會記得當初的決定，只會記得那張紙',
-      '這五件沒有一件在說服別人，全部都在讓自己閉嘴',
-      '帶新人第一句我都問：這五件你做完了沒？'
+      '收尾兩句：這五件沒有一件在說服別人，全部都在讓自己閉嘴；帶新人第一句我都問「這五件你做完了沒」'
     ],
     transition: '五件都做完，順序自然就對了——這才是重點',
-    interaction: '現場問：這五件，你已經做完幾件？'
+    interaction: '現場問：這五件，你已經做完幾件？（請舉手）'
   },
   {
-    id: 'closing-question', title: '是因為氣氛，還是我查過了？', section: '收束', minutes: 1.0,
+    id: 'closing-question', title: '是因為氣氛，還是我查過了？', section: '收束', minutes: 4.0,
     purpose: '把判斷權交回台下，結束在這個問題上',
     talk: [
       '這頁留白，讓現場安靜十秒，讓大家真的在心裡回答',
       '這題最痛：如果上次加入或升級是因為現場氣氛，那就承認，承認不是丟臉',
+      '（待補充：你自己的答案）你自己是哪一種，講實話',
       '最後一句要慢：查完之後要不要做，那是你的決定'
     ],
-    transition: '結束，開放提問；不要再補話',
+    transition: '進最後兩頁：幾個數字，和兩個字',
     delivery: '問完就停，讓那句留在空氣裡'
   },
   {
-    id: 'numbers-20133', title: '20133', section: '收束', minutes: 2.0,
+    id: 'numbers-20133', title: '20133', section: '收束', minutes: 5.0,
     purpose: '用一組數字收尾，讓觀眾把前面的內容自己對進來',
     talk: [
       '這五個數字我一個一個講（每個數字的意思：待補充）',
       '講的時候手指著數字，一次只講一個，不要整串唸完',
       '每個數字講完停一秒，讓台下自己在心裡對照前面講過的內容',
+      '（待補充：每個數字背後的一件事）數字只是入口，故事才是內容',
       '重點不是數字本身，是這些數字背後發生了什麼'
     ],
-    transition: '講完最後一個數字就收，不要再補話',
+    transition: '講完最後一個數字，翻到最後一頁',
     delivery: '慢，一個數字一個停頓'
   },
   {
-    id: 'positioning', title: '定位', section: '收束', minutes: 1.5,
+    id: 'positioning', title: '定位', section: '收束', minutes: 3.0,
     purpose: '用兩個字收掉整場：你要把自己放在哪個位置',
     talk: [
       '這一頁只有兩個字，先讓它停三秒，不要急著解釋',
       '定位的意思：待補充（用自己的說法講，不要背稿）',
       '把定位接回前面的八步——定位不清楚，八步做完也不知道自己要走去哪',
-      '收在這裡，不要再補新東西'
+      '收在這裡，不要再補新東西，講完就進 Q&A'
     ],
     transition: '講完就停，開放提問',
     delivery: '慢，兩個字分開唸'
   }
-];
-window.__SPEAKER_NOTES__ = SPEAKER_NOTES;
+];window.__SPEAKER_NOTES__ = SPEAKER_NOTES;
 </script>
 
 <script>
