@@ -29,6 +29,16 @@ SLIDES = [
                 ("照鏡子覺得厚重", "說不上哪裡不對，但體態變了"),
                 ("飯後想睡、整天沉", "吃飽就睏，下午像泡在水裡")]),
 
+    dict(t="book", kicker="參考架構", h1="這本書的核心",
+         book="《輕鬆減掉內臟脂肪的吃法》栗原毅",
+         meta="化學工業出版社　·　2025 年 5 月出版<br>ISBN 978-7-122-45051-7",
+         img="book.webp",
+         points=["<b>5:3:2</b> 飲食比例",
+                 "<b>14 天</b>減掉內臟脂肪計劃",
+                 "日本醫學博士 <b>30 年</b>研究，專為亞洲體質設計"],
+         author="栗原毅，東京・日本橋栗原診所院長，<br>慶應義塾大學教授，醫學博士。",
+         foot="書給的是比例，今天要給的是動作。"),
+
     dict(t="two", kicker="機制", h1="體重計量不到的東西",
          lead="脂肪有兩種：一種看得見，一種在裡面作怪。", yao="yao-ask_point.webp",
          pair=[("捏得起來的", "皮下脂肪", "在皮膚下面，影響的是外觀"),
@@ -182,12 +192,22 @@ h1{font-size:66px;line-height:1.14;margin:0 0 8px;font-weight:800;letter-spacing
 .two .card p{font-size:26px}
 
 .split{display:grid;grid-template-columns:1fr .82fr;gap:34px;flex:1;align-items:center}
+.split .col{display:flex;flex-direction:column;min-width:0}
+.book-t{font-size:31px;font-weight:800;color:var(--rose);margin:16px 0 0;line-height:1.25}
+.bookmeta{margin:10px 0 0;font-size:22px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.sec-points b{color:var(--rose);font-weight:800}
+.authorline{margin:18px 0 0;font-size:26px;line-height:1.5;font-weight:600;color:var(--ink);
+  border-top:2px solid var(--line);padding-top:13px}
+.authorline b{display:block;font-size:20px;color:var(--rose);letter-spacing:.1em;margin-bottom:6px;font-weight:800}
+.bookpanel{display:flex;align-items:center;justify-content:center;height:100%}
+.bookpanel img{width:100%;max-width:380px;border-radius:8px;background:#fff;
+  box-shadow:0 18px 42px rgba(58,26,32,.22),0 2px 6px rgba(58,26,32,.10)}
 .panel{height:560px;display:flex;align-items:flex-end;justify-content:center}
 .panel img{max-width:100%;max-height:100%;object-fit:contain;display:block;
   filter:drop-shadow(0 16px 24px rgba(159,18,57,.16))}
 .sec-no{font-size:140px;font-weight:800;color:var(--soft);line-height:1;letter-spacing:-.02em}
 .sec-name{font-size:100px;font-weight:800;margin:0 0 0;line-height:1.02}
-.sec-points{margin:22px 0 0;padding-left:1.1em;color:var(--muted);font-size:28px;line-height:1.6;font-weight:600}
+.sec-points{margin:18px 0 0;padding-left:1.1em;color:var(--muted);font-size:28px;line-height:1.52;font-weight:600}
 
 /* ── 習慣頁：左文右圖 ── */
 .hb{display:grid;grid-template-columns:1fr 254px;gap:30px;height:100%}
@@ -239,6 +259,19 @@ def render(s):
                 f'<div><h1>{s["h1"]}</h1><div class="rule"></div>'
                 f'<p class="lead" style="color:var(--rose);font-weight:800">{s["lead"]}</p></div>'
                 f'<div class="panel" style="height:580px"><img src="assets/img/{s["img"]}" alt="Q版小妖封面插圖" decoding="async"></div>'
+                f'</div></section>')
+
+    if t == "book":
+        pts = "".join(f"<li>{p}</li>" for p in s["points"])
+        return (f'<section class="slide"><div class="split" style="align-items:stretch">'
+                f'<div class="col"><p class="kicker">{s["kicker"]}</p><h1>{s["h1"]}</h1>'
+                f'<p class="book-t">{s["book"]}</p>'
+                f'<p class="bookmeta">{s["meta"]}</p><div class="rule"></div>'
+                f'<ul class="sec-points">{pts}</ul>'
+                f'<p class="authorline"><b>作者簡介</b>{s["author"]}</p>'
+                f'<p class="foot">{s["foot"]}</p></div>'
+                f'<div class="bookpanel"><img src="assets/img/{s["img"]}" '
+                f'alt="書封：輕鬆減掉內臟脂肪的吃法" decoding="async"></div>'
                 f'</div></section>')
 
     if t == "cards2":
